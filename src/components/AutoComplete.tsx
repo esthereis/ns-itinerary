@@ -43,31 +43,29 @@ export default function AutoComplete<T>({
         inputProps={getInputProps()}
         labelProps={getLabelProps()}
         toggleButtonProps={getToggleButtonProps()}
-        isOpen={isOpen}
+        isOpen={isOpen && !!items.length}
         width={width}
         prefixElement={prefixElement}
         isAutoComplete
         {...props}
       />
 
-      {isOpen && !!items.length && (
-        <ul
-          className={styles["stations-list"]}
-          style={{ width: width }}
-          data-active={isOpen}
-          {...getMenuProps()}
-        >
-          {items.map((item, index) => (
-            <li
-              data-prefix={!!prefixElement}
-              key={index}
-              {...getItemProps({ item, index })}
-            >
-              {itemToString(item)}
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul
+        className={styles["stations-list"]}
+        style={{ width: width }}
+        data-active={isOpen && !!items.length}
+        {...getMenuProps()}
+      >
+        {items.map((item, index) => (
+          <li
+            data-prefix={!!prefixElement}
+            key={index}
+            {...getItemProps({ item, index })}
+          >
+            {itemToString(item)}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
