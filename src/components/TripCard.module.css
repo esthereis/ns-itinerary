@@ -1,12 +1,8 @@
 .trip-card {
-  height: 200px;
   width: 100%;
   padding: 1.5rem;
 
-  border-radius: 20px;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-
-  background-color: var(--main-white);
+  background-color: var(--light-gray);
 
   display: flex;
   flex-direction: column;

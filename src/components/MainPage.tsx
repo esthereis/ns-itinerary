@@ -1,8 +1,8 @@
 import ItineraryCard from "./ItineraryCard";
-import styles from "./MainPage.module.css";
 import TripProvider from "./TripContext";
-import TripResume from "./TripResume";
+import TripTimeLine from "./TripTimeLine";
 import TripsContainer from "./TripsContainer";
+import styles from "./MainPage.module.css";
 
 export default function MainPage() {
   return (
@@ -12,7 +12,7 @@ export default function MainPage() {
 
         <div className={styles["trips-wrapper"]}>
           <TripsContainer />
-          <TripResume />
+          <TripTimeLine />
         </div>
       </div>
     </TripProvider>

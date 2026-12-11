@@ -1,4 +1,4 @@
-import { Leg, Note } from "../types/trip";
+import { Leg } from "../types/trip";
 import styles from "./TripCard.module.css";
 import {
   FaMapMarkerAlt,
@@ -86,7 +86,6 @@ export default function TripCard({
                   key={index}
                   time={getDayOrTime(leg.arrivalTime, "time")}
                   pathType="leg"
-                  stationName={leg.destiny}
                   transportType={leg.type}
                   notes={leg.notes}
                 />
