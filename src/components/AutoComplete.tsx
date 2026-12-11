@@ -50,14 +50,14 @@ export default function AutoComplete<T>({
         {...props}
       />
 
-      <ul
-        className={styles["stations-list"]}
-        style={{ width: width }}
-        data-active={isOpen}
-        {...getMenuProps()}
-      >
-        {isOpen &&
-          items.map((item, index) => (
+      {isOpen && !!items.length && (
+        <ul
+          className={styles["stations-list"]}
+          style={{ width: width }}
+          data-active={isOpen}
+          {...getMenuProps()}
+        >
+          {items.map((item, index) => (
             <li
               data-prefix={!!prefixElement}
               key={index}
@@ -66,7 +66,8 @@ export default function AutoComplete<T>({
               {itemToString(item)}
             </li>
           ))}
-      </ul>
+        </ul>
+      )}
     </div>
   );
 }
