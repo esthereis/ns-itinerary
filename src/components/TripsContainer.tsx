@@ -2,7 +2,7 @@ import { Trip } from "../types/trip";
 import { useTripContext } from "./TripContext";
 import TripCard from "./TripCard";
 import styles from "./TripsContainer.module.css";
-import { getDayOrTime } from "../utils/date";
+import { formatTimeDuration, getDayOrTime } from "../utils/date";
 
 export default function TripsContainer() {
   const { trips, setSelectedTrip } = useTripContext();
@@ -16,6 +16,9 @@ export default function TripsContainer() {
           departureTime={getDayOrTime(trip.departureTime, "time")}
           legs={trip.legs}
           onSelect={() => setSelectedTrip(trip)}
+          tripDuration={formatTimeDuration(trip.duration)}
+          departureTrack={trip.legs?.[0].originTrack}
+          crowdForecast={trip.crowdForecast}
         />
       ))}
     </div>

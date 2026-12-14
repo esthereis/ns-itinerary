@@ -11,6 +11,7 @@ export type Trip = {
   arrivalTime: Date | string;
   duration: number;
   checksum?: number;
+  crowdForecast: string;
   legs?: Leg[];
 };
 
@@ -25,15 +26,19 @@ export type Leg = {
   duration: number;
   notes: string[];
   type: string;
+  category: string;
+  originTrack: string;
+  destinyTrack: string;
 };
 
 export type TripResponse = {
   checksum: number;
   actualDurationInMinutes: number;
+  crowdForecast: string;
   legs: {
-    origin: { plannedDateTime: string; name: string };
-    destination: { plannedDateTime: string; name: string };
+    origin: { plannedDateTime: string; name: string; actualTrack: string };
+    destination: { plannedDateTime: string; name: string; actualTrack: string };
     duration: { value: number };
-    product: { notes: Note[][]; type: string };
+    product: { notes: Note[][]; type: string; longCategoryName: string };
   }[];
 };

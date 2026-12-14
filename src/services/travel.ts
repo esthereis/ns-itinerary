@@ -66,9 +66,10 @@ function normalizeResponse(trip: TripResponse, legs: Leg[] | undefined): Trip {
     departureTime: trip.legs[0].origin.plannedDateTime,
     arrivalTime: trip.legs[trip.legs.length - 1].destination.plannedDateTime,
     duration: trip.actualDurationInMinutes,
+    crowdForecast: trip.crowdForecast,
     legs: legs,
   } as Trip;
-} //TODO: conseguir tipar corretamente Notes para conseguir passar pra Legs na sua criação, o objeto de array Notes
+}
 
 function getLegs(trip: TripResponse): Leg[] | undefined {
   return trip.legs.length >= 1
@@ -82,6 +83,9 @@ function getLegs(trip: TripResponse): Leg[] | undefined {
           arrivalTime: leg.destination.plannedDateTime,
           duration: leg.duration.value,
           type: leg.product.type,
+          category: leg.product.longCategoryName,
+          originTrack: leg.origin.actualTrack,
+          destinyTrack: leg.destination.actualTrack,
           notes,
         } as Leg;
       })
