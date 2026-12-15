@@ -11,7 +11,7 @@ export type Trip = {
   arrivalTime: Date | string;
   duration: number;
   checksum?: number;
-  crowdForecast: string;
+  crowdForecast: "LOW" | "MEDIUM" | "HIGH" | "UNKOWN";
   fares: Fare[];
   legs?: Leg[];
 };
@@ -34,9 +34,13 @@ export type Leg = {
 
 export type Fare = {
   priceInCents: number;
-  product: string;
-  travelClass: string;
-  discountType: string;
+  product:
+    | "OVCHIPKAART_ENKELE_REIS"
+    | "OVCHIPKAART_RETOUR"
+    | "TRAJECT_VRIJ_JAAR"
+    | "BUSINESS_CARD_TRAJECT_VRIJ_JAAR";
+  travelClass: "FIRST_CLASS" | "SECOND_CLASS";
+  discountType: "NO_DISCOUNT" | "DISCOUNT_20_PERCENT" | "DISCOUNT_40_PERCENT";
 };
 
 export type TripResponse = {

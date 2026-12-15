@@ -17,7 +17,7 @@ export default function TripsContainer() {
           legs={trip.legs}
           onSelect={() => setSelectedTrip(trip)}
           tripDuration={formatTimeDuration(trip.duration)}
-          departureTrack={trip.legs?.[0].originTrack}
+          originPlatform={trip.legs?.[0].originTrack}
           crowdForecast={trip.crowdForecast}
         />
       ))}

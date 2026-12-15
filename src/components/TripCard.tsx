@@ -1,17 +1,16 @@
-import { Fare, Leg } from "../types/trip";
+import { Leg, Trip } from "../types/trip";
 import { FaBusAlt, FaTrain, FaPlus, FaArrowRight } from "react-icons/fa";
-import { MdPeople } from "react-icons/md";
 import { FaBorderStyle } from "react-icons/fa";
-
 import styles from "./TripCard.module.css";
+import { CrowdIcon } from "./CrowdIcon";
 
 type TripCardProps = {
   departureTime: string;
   arrivalTime: string;
   tripDuration: string;
   legs: Leg[] | undefined;
-  departureTrack: string | undefined;
-  crowdForecast: string;
+  originPlatform: string | undefined;
+  crowdForecast: Trip["crowdForecast"];
   onSelect: () => void;
 };
 
@@ -19,7 +18,7 @@ export default function TripCard({
   departureTime,
   arrivalTime,
   tripDuration,
-  departureTrack,
+  originPlatform,
   crowdForecast,
   legs,
   onSelect,
@@ -33,15 +32,6 @@ export default function TripCard({
     bus: FaBusAlt,
   };
 
-  const crowdForecastRelation: Record<string, string | undefined> = {
-    low: "#008672",
-    medium: "#FEC715",
-    high: "#e2103d",
-    unknown: undefined,
-  };
-
-  const crowdColor = crowdForecastRelation[crowdForecast.toLowerCase()];
-
   return (
     <div className={styles["trip-card"]} onClick={() => onSelect()}>
       <div className={styles["train-schedule"]}>
@@ -54,14 +44,14 @@ export default function TripCard({
         <div className={styles["train-duration"]}>
           <span>{tripDuration}</span>
 
-          {departureTrack && (
+          {originPlatform && (
             <div className={styles["train-track"]}>
               <FaBorderStyle />
-              <span>{departureTrack}</span>
+              <span>{originPlatform}</span>
             </div>
           )}
 
-          {crowdColor && <MdPeople style={{ color: crowdColor }} />}
+          <CrowdIcon crowdForecast={crowdForecast} />
         </div>
       </div>
       <div className={styles.trains}>

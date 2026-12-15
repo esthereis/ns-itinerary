@@ -1,8 +1,12 @@
 import { Trip } from "../types/trip";
-import { getDayOrTime } from "../utils/date";
+import { formatTimeDuration, getDayOrTime } from "../utils/date";
 import { useTripContext } from "./TripContext";
 import { FaRegDotCircle } from "react-icons/fa";
 import styles from "./TripTimeLine.module.css";
+import filterFares from "../utils/fare";
+import { FaBorderStyle } from "react-icons/fa";
+import { formatCentsToEuro } from "../utils/currency";
+import { CrowdIcon } from "./CrowdIcon";
 
 type TimeLineItem = {
   time: string;
@@ -10,6 +14,7 @@ type TimeLineItem = {
   isLastDestiny?: boolean;
   legDuration?: number;
   notes?: string[];
+  platform?: string;
 };
 
 function TimeLineItem({
@@ -17,6 +22,7 @@ function TimeLineItem({
   stationName,
   isLastDestiny = false,
   legDuration,
+  platform,
   notes,
 }: TimeLineItem) {
   return (
@@ -35,6 +41,11 @@ function TimeLineItem({
       <div className={styles.column}>
         <span>{stationName}</span>
 
+        <div className={styles.platform}>
+          <FaBorderStyle />
+          <span>{platform}</span>
+        </div>
+
         {!isLastDestiny && (
           <div className={styles.notes}>
             {notes?.map((note, index) => (
@@ -49,16 +60,33 @@ function TimeLineItem({
 
 export default function TripTimeLine() {
   const { selectedTrip, trips } = useTripContext();
-  const referenceTrip: Trip = selectedTrip ?? trips[0];
 
+  const referenceTrip: Trip = selectedTrip ?? trips[0];
   if (!referenceTrip || !referenceTrip.legs) {
     return undefined;
   }
 
+  const totalDuration = formatTimeDuration(referenceTrip.duration);
+  const transfersAmmount = referenceTrip.legs.length - 1;
+  const fare = filterFares(
+    {
+      product: "OVCHIPKAART_ENKELE_REIS",
+      travelClass: "SECOND_CLASS",
+      discountType: "NO_DISCOUNT",
+    },
+    referenceTrip.fares,
+  );
+  const priceInCents = fare?.[0].priceInCents;
   const lastDestinyIndex: number = referenceTrip.legs?.length - 1;
 
   return (
     <div className={styles["trip-details-card"]}>
+      <div>
+        <span>{totalDuration}</span>
+        <span>{transfersAmmount}</span>
+        <CrowdIcon crowdForecast={referenceTrip.crowdForecast} />
+      </div>
+
       <div className={styles["time-line"]}>
         {referenceTrip?.legs?.map((leg, index) => {
           return (
@@ -68,6 +96,7 @@ export default function TripTimeLine() {
               stationName={leg.origin}
               legDuration={leg.duration}
               notes={leg.notes}
+              platform={leg.originTrack}
             />
           );
         })}
@@ -75,8 +104,13 @@ export default function TripTimeLine() {
           time={getDayOrTime(referenceTrip.arrivalTime, "time")}
           isLastDestiny
           stationName={referenceTrip.legs[lastDestinyIndex].destiny}
+          platform={referenceTrip.legs[lastDestinyIndex].destinyTrack}
         />
       </div>
+
+      <span>
+        {priceInCents ? formatCentsToEuro(priceInCents) : "Price Not Available"}
+      </span>
     </div>
   );
 }
