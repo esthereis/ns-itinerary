@@ -11,11 +11,26 @@
   cursor: pointer;
 }
 
-.time {
+.time,
+.train-duration,
+.train-track,
+.train-schedule {
   display: flex;
-  gap: 0.5rem;
-
   align-items: center;
+}
+
+.time,
+.train-duration,
+.train-schedule {
+  gap: 1rem;
+}
+
+.train-schedule {
+  justify-content: space-between;
+}
+
+.train-track {
+  gap: 0.2rem;
 }
 
 .trains {

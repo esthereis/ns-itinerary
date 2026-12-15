@@ -67,6 +67,7 @@ function normalizeResponse(trip: TripResponse, legs: Leg[] | undefined): Trip {
     arrivalTime: trip.legs[trip.legs.length - 1].destination.plannedDateTime,
     duration: trip.actualDurationInMinutes,
     crowdForecast: trip.crowdForecast,
+    fares: trip.fares,
     legs: legs,
   } as Trip;
 }

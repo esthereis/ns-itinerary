@@ -12,6 +12,7 @@ export type Trip = {
   duration: number;
   checksum?: number;
   crowdForecast: string;
+  fares: Fare[];
   legs?: Leg[];
 };
 
@@ -31,10 +32,18 @@ export type Leg = {
   destinyTrack: string;
 };
 
+export type Fare = {
+  priceInCents: number;
+  product: string;
+  travelClass: string;
+  discountType: string;
+};
+
 export type TripResponse = {
   checksum: number;
   actualDurationInMinutes: number;
   crowdForecast: string;
+  fares: Fare[];
   legs: {
     origin: { plannedDateTime: string; name: string; actualTrack: string };
     destination: { plannedDateTime: string; name: string; actualTrack: string };
