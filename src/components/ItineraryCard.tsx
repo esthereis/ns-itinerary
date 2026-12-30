@@ -15,11 +15,8 @@ export default function ItineraryCard() {
   const [selectedDeparture, setSelectedDeparture] = useState<Station | null>(
     null,
   );
-  const [route, setRoute] = useState<string>("arrival");
-  const [date, setDate] = useState<{ day: Date; time: Date }>({
-    day: new Date(),
-    time: new Date(),
-  });
+  const [route, setRoute] = useState<string>("departure");
+  const [date, setDate] = useState<Date>(new Date());
   const { planJourney } = useTripContext();
 
   const switchRoutes = () => {
@@ -35,7 +32,7 @@ export default function ItineraryCard() {
     planJourney({
       origin: selectedDeparture?.stationCode,
       destiny: selectedArrival?.stationCode,
-      dateTime: date.day,
+      dateTime: date,
       route: route,
     });
   };
@@ -44,8 +41,8 @@ export default function ItineraryCard() {
     <div className={styles["card-wrapper"]}>
       <ToggleMenu
         options={[
-          { label: "Arrival", value: "arrival" },
           { label: "Departure", value: "departure" },
+          { label: "Arrival", value: "arrival" },
         ]}
         handleOption={(option) => option.label}
         handleSelection={(selection) => setRoute(selection.value)}
@@ -80,8 +77,36 @@ export default function ItineraryCard() {
           />
         </div>
 
-        <CustomDatePicker label="Departure Date" width="280px" />
-        <CustomDatePicker label="Departure Time" type="time" width="280px" />
+        <CustomDatePicker
+          label="Departure Date"
+          width="280px"
+          onDateChange={(date) =>
+            setDate((previous) => {
+              const updated = new Date(previous);
+              updated.setFullYear(
+                date.getFullYear(),
+                date.getMonth(),
+                date.getDate(),
+              );
+              return updated;
+            })
+          }
+          selectedDate={date}
+        />
+
+        <CustomDatePicker
+          label="Departure Time"
+          type="time"
+          width="280px"
+          onDateChange={(time) =>
+            setDate((previous) => {
+              const updated = new Date(previous);
+              updated.setHours(time.getHours(), time.getMinutes());
+              return updated;
+            })
+          }
+          selectedDate={date}
+        />
 
         <Button width="180px" handleOnClick={() => handleOnClick()}>
           Plan your trip

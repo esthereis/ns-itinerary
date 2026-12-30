@@ -10,6 +10,8 @@ type CustomDatePickerProps = {
   label: string;
   type?: "date" | "time";
   width?: string;
+  onDateChange: (date: Date) => void;
+  selectedDate: Date;
 };
 
 type CalendarWrapperProps = {
@@ -21,8 +23,9 @@ export default function CustomDatePicker({
   label,
   type = "date",
   width = "100%",
+  onDateChange,
+  selectedDate,
 }: CustomDatePickerProps) {
-  const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
   const [isOpen, setOpen] = useState<boolean>(false);
 
   const CalendarWrapper = ({ className, children }: CalendarWrapperProps) => {
@@ -32,7 +35,10 @@ export default function CustomDatePicker({
   };
 
   const handleChange = (date: Date | null) => {
-    setSelectedDate(date);
+    if (!date) {
+      return;
+    }
+    onDateChange(date);
   };
 
   const isTime = type === "time";

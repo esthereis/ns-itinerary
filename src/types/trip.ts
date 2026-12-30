@@ -13,10 +13,18 @@ export type Trip = {
   checksum?: number;
   crowdForecast: "LOW" | "MEDIUM" | "HIGH" | "UNKOWN";
   fares: Fare[];
+  transfers: number;
   legs?: Leg[];
 };
 
 export type Note = Record<"value", string>;
+
+export type Message = {
+  message: string;
+  accessibilityMessage: string;
+  type: string;
+  messageNesProperties: Record<"color" | "type", string>;
+};
 
 export type Leg = {
   key: string;
@@ -30,6 +38,7 @@ export type Leg = {
   category: string;
   originTrack: string;
   destinyTrack: string;
+  transferMessages: Message[] | undefined;
 };
 
 export type Fare = {
@@ -48,10 +57,12 @@ export type TripResponse = {
   actualDurationInMinutes: number;
   crowdForecast: string;
   fares: Fare[];
+  transfers: number;
   legs: {
     origin: { plannedDateTime: string; name: string; actualTrack: string };
     destination: { plannedDateTime: string; name: string; actualTrack: string };
     duration: { value: number };
     product: { notes: Note[][]; type: string; longCategoryName: string };
+    transferMessages: Message[] | undefined;
   }[];
 };

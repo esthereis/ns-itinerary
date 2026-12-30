@@ -68,6 +68,7 @@ function normalizeResponse(trip: TripResponse, legs: Leg[] | undefined): Trip {
     duration: trip.actualDurationInMinutes,
     crowdForecast: trip.crowdForecast,
     fares: trip.fares,
+    transfers: trip.transfers,
     legs: legs,
   } as Trip;
 }
@@ -87,6 +88,9 @@ function getLegs(trip: TripResponse): Leg[] | undefined {
           category: leg.product.longCategoryName,
           originTrack: leg.origin.actualTrack,
           destinyTrack: leg.destination.actualTrack,
+          transferMessages: leg.transferMessages
+            ? leg.transferMessages
+            : undefined,
           notes,
         } as Leg;
       })

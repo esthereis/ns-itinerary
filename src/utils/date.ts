@@ -15,10 +15,10 @@ export function formatTimeDuration(duration: number): string {
   }
 }
 
-export const getDayOrTime = (
+export function getDayOrTime(
   date: Date | string,
   filter: "day" | "time",
-): string => {
+): string {
   const day = date.toString().slice(0, 10);
   const time = date.toString().slice(11, 16);
 
@@ -26,4 +26,21 @@ export const getDayOrTime = (
     return day;
   }
   return time;
-};
+}
+
+export function getTimeDifference(
+  start: Date | string,
+  end: Date | string,
+): string {
+  const formatToMinutes = (time: Date | string): number => {
+    const formatted = formatTime(time);
+    const [hour, minutes] = formatted.split(":");
+    return Number(hour) * 60 + Number(minutes);
+  };
+
+  const startInMinutes = formatToMinutes(start);
+  const endInMinutes = formatToMinutes(end);
+  const diference = startInMinutes - endInMinutes;
+
+  return formatTimeDuration(diference);
+}
