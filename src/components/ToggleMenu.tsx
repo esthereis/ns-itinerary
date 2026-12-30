@@ -29,8 +29,8 @@ export default function ToggleMenu<T>({
           }}
           key={index}
           isWhiteButton={selected !== index}
-          height="36px"
-          width="130px"
+          size="small"
+          style={{ minWidth: "180px" }}
         >
           {handleOption?.(option) ?? ""}
         </Button>

@@ -1,13 +1,15 @@
 .button {
   font-family: "Rawline_600";
-
   border-radius: 25px;
-  flex-shrink: 0;
 
   cursor: pointer;
 }
 
-.button[data-style="false"]:hover,
+.button[data-style="false"]:disabled {
+  background-color: var(--light-gray);
+}
+
+.button[data-style="false"]:hover:not(:disabled),
 .button[data-style="true"]:hover {
   background-color: var(--secondary-purple);
 }
@@ -22,4 +24,17 @@
   background-color: var(--main-white);
   color: var(--main-purple);
   border: 1px solid var(--main-purple);
+}
+
+.button-default {
+  padding: 1rem 2rem;
+}
+
+.button-small {
+  padding: 0.8rem;
+}
+
+.button-icon {
+  height: 50px;
+  width: 50px;
 }

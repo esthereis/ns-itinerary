@@ -59,11 +59,7 @@ export default function ItineraryCard() {
             setSelectedRoute={setSelectedDeparture}
           />
 
-          <Button
-            width="50px"
-            height="50px"
-            handleOnClick={() => switchRoutes()}
-          >
+          <Button handleOnClick={() => switchRoutes()} icon>
             {<FaExchangeAlt />}
           </Button>
 
@@ -108,7 +104,11 @@ export default function ItineraryCard() {
           selectedDate={date}
         />
 
-        <Button width="180px" handleOnClick={() => handleOnClick()}>
+        <Button
+          handleOnClick={() => handleOnClick()}
+          size="default"
+          disabled={!selectedDeparture || !selectedArrival}
+        >
           Plan your trip
         </Button>
       </div>
